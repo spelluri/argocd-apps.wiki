@@ -32,14 +32,7 @@ on a 3-node Raspberry Pi Kubernetes cluster.
 | Topic 11 - Monitoring | ⏳ Pending | Notifications, Prometheus |
 | Topic 12 - HA & DR | ⏳ Pending | High availability |
 
-## 🔑 Access Details
 
-```
-SSH:          ssh phomelabadmin@PELLURI-BerryPi1
-Tunnel:       ssh -L 9999:localhost:31593 phomelabadmin@PELLURI-BerryPi1 -N
-ArgoCD UI:    http://localhost:9999
-Username:     admin
-Password:     admin123
 ```
 
 ## 📝 Published Articles
