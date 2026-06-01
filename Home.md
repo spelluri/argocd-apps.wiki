@@ -1,6 +1,6 @@
 # ArgoCD Learning Journey 🚀
 
-Complete hands-on learning of ArgoCD and GitOps 
+Complete hands-on learning of ArgoCD and GitOps
 on a 3-node Raspberry Pi Kubernetes cluster.
 
 ## 🏠 My Setup
@@ -13,14 +13,13 @@ on a 3-node Raspberry Pi Kubernetes cluster.
 | ArgoCD | v3.4.2 |
 | GitOps Repo | [argocd-apps](https://github.com/spelluri/argocd-apps) |
 | App Repo | [gitops-nodeapp](https://github.com/spelluri/gitops-nodeapp) |
-| Docker Hub | [sadjujo](https://hub.docker.com/u/sadjujo) |
 
 ## 📚 Topics
 
 | Topic | Status | Summary |
 |-------|--------|---------|
 | [Topic 1 - GitOps Concepts](Topic-1-GitOps-Concepts) | ✅ Done | Pull model, drift, desired state |
-| [Topic 2 - Installation](Topic-2-Installation) | ✅ Done | k3s, ArgoCD, Tailscale access |
+| [Topic 2 - Installation](Topic-2-Installation) | ✅ Done | k3s, ArgoCD, access setup |
 | [Topic 3 - First App](Topic-3-First-App) | ✅ Done | Application CRD, sync, health |
 | [Topic 4 - App of Apps](Topic-4-App-of-Apps) | ✅ Done | Parent/child apps, two-repo pattern |
 | [Topic 5 - Sync Policies](Topic-5-Sync-Policies) | ✅ Done | Manual/auto/selfHeal experiments |
@@ -32,18 +31,20 @@ on a 3-node Raspberry Pi Kubernetes cluster.
 | Topic 11 - Monitoring | ⏳ Pending | Notifications, Prometheus |
 | Topic 12 - HA & DR | ⏳ Pending | High availability |
 
+## 🔑 Access Setup
 
+```bash
+# SSH tunnel from Windows (keep PowerShell open)
+ssh -L 9999:localhost:31593 <YOUR-USERNAME>@<YOUR-HOSTNAME> -N
+
+# Browser
+http://localhost:9999
 ```
-
-## 📝 Published Articles
-
-- [ArgoCD Architecture Deep Dive](https://medium.com) ← update with real URL
-- [Sync Policies Experiments](https://medium.com) ← update with real URL
 
 ## 🗂️ Quick Commands
 
 ```bash
-# Check cluster
+# Check cluster health
 kubectl get nodes
 kubectl get pods -n argocd
 
@@ -55,4 +56,18 @@ argocd app sync root-app --force
 
 # Check diff
 argocd app diff argocd/guestbook
+
+# Check sync policy
+kubectl get application <name> -n argocd \
+  -o jsonpath='{.spec.syncPolicy}' | python3 -m json.tool
 ```
+
+## 📝 Published Articles
+
+- [ArgoCD Architecture Deep Dive](https://medium.com) 
+- [Sync Policies Experiments](https://medium.com)
+
+## 🔗 Related Repos
+
+- [argocd-apps](https://github.com/spelluri/argocd-apps) — GitOps config
+- [gitops-nodeapp](https://github.com/spelluri/gitops-nodeapp) — Node.js app
